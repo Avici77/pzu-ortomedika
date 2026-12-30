@@ -1,9 +1,15 @@
+require("../load-env");
 const path = require("path");
 const Database = require("better-sqlite3");
 
 const RENDER_BASE = "https://pzu-ortomedika-booking.onrender.com";
-const USERNAME = process.env.ADMIN_USERNAME || "Noli";
-const PASSWORD = process.env.ADMIN_PASSWORD || "Danilo";
+const USERNAME = process.env.ADMIN_USERNAME;
+const PASSWORD = process.env.ADMIN_PASSWORD;
+
+if (!USERNAME || !PASSWORD) {
+  console.error("Missing ADMIN_USERNAME and ADMIN_PASSWORD. Set them in the environment or in booking-system/.env.");
+  process.exit(1);
+}
 
 async function loginAndGetCookie(baseUrl) {
   const res = await fetch(`${baseUrl}/api/admin/auth/login`, {

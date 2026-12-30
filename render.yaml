@@ -15,9 +15,9 @@ services:
       - key: DB_PATH
         value: /var/data/data.db
       - key: ADMIN_USERNAME
-        value: Noli
+        sync: false
       - key: ADMIN_PASSWORD
-        value: Danilo
+        sync: false
     disks:
       - name: booking-data
         mountPath: /var/data

@@ -1,8 +1,14 @@
+require("../load-env");
 const db = require("../db");
 
 const RENDER_BASE = "https://pzu-ortomedika-booking.onrender.com";
-const USERNAME = process.env.RENDER_ADMIN_USERNAME || "Noli";
-const PASSWORD = process.env.RENDER_ADMIN_PASSWORD || "Danilo";
+const USERNAME = process.env.RENDER_ADMIN_USERNAME;
+const PASSWORD = process.env.RENDER_ADMIN_PASSWORD;
+
+if (!USERNAME || !PASSWORD) {
+  console.error("Missing RENDER_ADMIN_USERNAME and RENDER_ADMIN_PASSWORD. Set them in the environment or in booking-system/.env.");
+  process.exit(1);
+}
 
 async function main() {
   const loginRes = await fetch(`${RENDER_BASE}/api/admin/auth/login`, {

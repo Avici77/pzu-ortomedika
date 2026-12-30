@@ -1,3 +1,4 @@
+require("./load-env");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -9,8 +10,8 @@ const db = require("./db");
 const app = express();
 const PORT = process.env.PORT || 4000;
 const IS_PRODUCTION = process.env.NODE_ENV === "production";
-const ADMIN_USERNAME = process.env.ADMIN_USERNAME || (IS_PRODUCTION ? "" : "Noli");
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || (IS_PRODUCTION ? "" : "Danilo");
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const MAX_APPOINTMENTS_PER_SLOT = 1;
 const SESSION_TTL_MS = 1000 * 60 * 60 * 8;
 const SESSION_COOKIE = "admin_session";
@@ -21,8 +22,8 @@ const WEEKDAY_BREAK_START = "16:00";
 const WEEKDAY_BREAK_END = "16:30";
 const adminSessions = new Map();
 
-if (IS_PRODUCTION && (!ADMIN_USERNAME || !ADMIN_PASSWORD)) {
-  console.error("Missing required env vars: ADMIN_USERNAME and ADMIN_PASSWORD");
+if (!ADMIN_USERNAME || !ADMIN_PASSWORD) {
+  console.error("Missing ADMIN_USERNAME and ADMIN_PASSWORD. Set them in the environment, or copy .env.example to .env for local use.");
   process.exit(1);
 }
 
